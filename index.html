@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NockTrust</title>
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="NockTrust">
+    <meta property="og:description" content="Restaurant Management Software with integrated Google Reviews">
+    <meta property="og:image" content="./nk.png">
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for classic editorial contrast -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Three.js for subtle 3D geometric motion graphics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        pure: '#FFFFFF',
+                        ink: '#000000',
+                        subtle: '#F5F5F5',
+                        borderline: '#E5E5E5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Strict monochrome, zero gradients, zero glow effects */
+        body {
+            background-color: #FFFFFF;
+            color: #000000;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        #hero-canvas-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
+        .grayscale-photo {
+            filter: grayscale(100%) contrast(105%);
+            transition: filter 0.4s ease;
+        }
+        .grayscale-photo:hover {
+            filter: grayscale(100%) contrast(115%);
+        }
+    </style>
+</head>
+<body class="bg-pure text-ink selection:bg-ink selection:text-pure">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 w-full bg-pure border-b border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Wordmark (Single Source Logo Slot) -->
+                <a href="#" class="flex items-center space-x-3 group" data-brand-logo="header">
+                    <span class="inline-flex items-center justify-center w-9 h-9 bg-ink text-pure font-serif text-lg font-semibold rounded-sm">
+                        N
+                    </span>
+                    <span class="text-xl font-bold tracking-tight uppercase">NockTrust</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-10 text-sm font-medium uppercase tracking-wider">
+                    <a href="#features" class="hover:underline underline-offset-4 decoration-2">Features</a>
+                    <a href="#about" class="hover:underline underline-offset-4 decoration-2">About Us</a>
+                    <a href="#book-demo" class="px-5 py-2.5 bg-ink text-pure border border-ink hover:bg-pure hover:text-ink transition-colors duration-200 rounded-sm">
+                        Book Demo
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 border border-ink rounded-sm hover:bg-ink hover:text-pure transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-ink bg-pure px-4 pt-3 pb-6 space-y-3">
+            <a href="#features" class="block py-2 text-sm font-medium uppercase tracking-wider border-b border-borderline mobile-link">Features</a>
+            <a href="#about" class="block py-2 text-sm font-medium uppercase tracking-wider border-b border-borderline mobile-link">About Us</a>
+            <a href="#book-demo" class="block mt-3 text-center py-3 bg-ink text-pure text-sm font-medium uppercase tracking-wider rounded-sm mobile-link">Book Demo</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative w-full border-b border-ink overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[82vh] items-center">
+                <!-- Left Editorial Content -->
+                <div class="lg:col-span-7 py-16 lg:py-24 pr-0 lg:pr-12 z-10">
+                    <div class="inline-block px-3 py-1 mb-6 border border-ink text-xs font-semibold uppercase tracking-widest rounded-sm">
+                        Engineered by Noxzor
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-semibold leading-tight tracking-tight mb-6">
+                        Precision Operating Software for Modern Restaurants.
+                    </h1>
+                    <p class="text-base sm:text-lg text-ink/80 max-w-2xl leading-relaxed mb-10">
+                        NockTrust unifies digital menus, real-time Kitchen Order Tickets (KOT), automated accounting, client relationship management, and Google Reviews into one calm, reliable platform. Built for speed, clarity, and scale.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#book-demo" class="inline-flex justify-center items-center px-8 py-4 bg-ink text-pure text-sm font-semibold uppercase tracking-wider border border-ink hover:bg-pure hover:text-ink transition-colors duration-200 rounded-sm">
+                            Request Live Demo
+                        </a>
+                        <a href="#features" class="inline-flex justify-center items-center px-8 py-4 bg-pure text-ink text-sm font-semibold uppercase tracking-wider border border-ink hover:bg-ink hover:text-pure transition-colors duration-200 rounded-sm">
+                            Explore Features
+                        </a>
+                    </div>
+                    <!-- Minimal Key Metrics Bar -->
+                    <div class="grid grid-cols-3 gap-6 mt-14 pt-8 border-t border-ink max-w-lg">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold tracking-tight">99.9%</div>
+                            <div class="text-xs uppercase tracking-wider text-ink/70 mt-1">Uptime SLA</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold tracking-tight">&lt;1s</div>
+                            <div class="text-xs uppercase tracking-wider text-ink/70 mt-1">KOT Sync</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold tracking-tight">5-in-1</div>
+                            <div class="text-xs uppercase tracking-wider text-ink/70 mt-1">Core Suite</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Subtle 3D Motion Graphic Canvas -->
+                <div class="lg:col-span-5 relative h-[340px] sm:h-[420px] lg:h-[600px] w-full flex items-center justify-center border-t lg:border-t-0 lg:border-l border-ink bg-pure">
+                    <div id="hero-canvas-container" class="w-full h-full"></div>
+                    <div class="absolute bottom-4 right-4 text-[10px] font-mono uppercase tracking-widest text-ink/60 select-none pointer-events-none">
+                        Interactive 3D Wireframe — Drag to Rotate
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full-Bleed Architectural Restaurant Photography Strip -->
+    <section class="w-full border-b border-ink bg-pure">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="border border-ink overflow-hidden rounded-sm">
+                    <img 
+                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/900x600/ffffff/000000?text=Dining+Room+Precision';" 
+                        alt="Minimalist Restaurant Dining Room" 
+                        class="w-full h-64 object-cover grayscale-photo"
+                    />
+                    <div class="p-4 border-t border-ink bg-pure flex justify-between items-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider">01. Front of House</span>
+                        <span class="text-xs font-mono">DIGITAL MENU</span>
+                    </div>
+                </div>
+                <div class="border border-ink overflow-hidden rounded-sm">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/900x600/ffffff/000000?text=Kitchen+Operations';" 
+                        alt="Professional Restaurant Kitchen" 
+                        class="w-full h-64 object-cover grayscale-photo"
+                    />
+                    <div class="p-4 border-t border-ink bg-pure flex justify-between items-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider">02. Back of House</span>
+                        <span class="text-xs font-mono">KOT ROUTING</span>
+                    </div>
+                </div>
+                <div class="border border-ink overflow-hidden rounded-sm">
+                    <img 
+                        src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/900x600/ffffff/000000?text=Guest+Experience';" 
+                        alt="Restaurant Hospitality Service" 
+                        class="w-full h-64 object-cover grayscale-photo"
+                    />
+                    <div class="p-4 border-t border-ink bg-pure flex justify-between items-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider">03. Guest Loyalty</span>
+                        <span class="text-xs font-mono">CRM &amp; REVIEWS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. CORE FEATURES SECTION -->
+    <section id="features" class="w-full border-b border-ink bg-pure py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-16">
+                <p class="text-xs font-semibold uppercase tracking-widest mb-3">Core Architecture</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-semibold tracking-tight mb-5">
+                    Every Essential Restaurant Tool. Zero Clutter.
+                </h2>
+                <p class="text-base sm:text-lg text-ink/80 leading-relaxed">
+                    Designed to replace fragmented spreadsheets, paper tickets, and disconnected billing systems with a single, scalable software foundation.
+                </p>
+            </div>
+
+            <!-- 5-Feature Classic Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-ink">
+                
+                <!-- Feature 1: Digital Menus -->
+                <article class="p-8 sm:p-10 border-r border-b border-ink bg-pure flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-sm font-bold">01</span>
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 10h16M4 14h10M4 18h6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3">Digital Menus</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed mb-6">
+                            Instant QR-code menus that load effortlessly on any smartphone. Update prices, toggle sold-out dishes in real time, and organize categories with zero re-printing costs.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-medium space-y-2 border-t border-borderline pt-4">
+                        <li>— Real-time item availability</li>
+                        <li>— Dynamic table-specific QR codes</li>
+                        <li>— Clean, high-legibility layout</li>
+                    </ul>
+                </article>
+
+                <!-- Feature 2: Automated Accounting -->
+                <article class="p-8 sm:p-10 border-r border-b border-ink bg-pure flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-sm font-bold">02</span>
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3">Accounting &amp; Billing</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed mb-6">
+                            Automated GST-ready invoicing, daily settlement summaries, expense tracking, and clean financial ledgers that keep your restaurant audit-ready every single day.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-medium space-y-2 border-t border-borderline pt-4">
+                        <li>— Automated daily &amp; monthly ledgers</li>
+                        <li>— Split billing &amp; tax calculations</li>
+                        <li>— Exportable financial reports</li>
+                    </ul>
+                </article>
+
+                <!-- Feature 3: KOT (Kitchen Order Ticket) -->
+                <article class="p-8 sm:p-10 border-r border-b border-ink bg-pure flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-sm font-bold">03</span>
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3">KOT (Kitchen Order Ticket)</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed mb-6">
+                            Instant, synchronized ticket routing from the dining floor straight to kitchen stations. Eliminate miscommunication, track preparation times, and prevent missed orders.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-medium space-y-2 border-t border-borderline pt-4">
+                        <li>— Sub-second order synchronization</li>
+                        <li>— Station-wise ticket routing</li>
+                        <li>— Thermal printer &amp; display ready</li>
+                    </ul>
+                </article>
+
+                <!-- Feature 4: Client Management -->
+                <article class="p-8 sm:p-10 border-r border-b border-ink bg-pure flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-sm font-bold">04</span>
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3">Client Management (CRM)</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed mb-6">
+                            Build lasting relationships with your guests. Maintain clean customer profiles, track visit frequency, note dietary preferences, and identify your most loyal patrons.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-medium space-y-2 border-t border-borderline pt-4">
+                        <li>— Automated guest profile history</li>
+                        <li>— Loyalty &amp; repeat-visit insights</li>
+                        <li>— Secure, private data storage</li>
+                    </ul>
+                </article>
+
+                <!-- Feature 5: Integrated Google Review System -->
+                <article class="p-8 sm:p-10 border-r border-b border-ink bg-pure flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-sm font-bold">05</span>
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3">Google Review System</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed mb-6">
+                            Turn satisfied diners into public reputation. Seamlessly prompt guests to share verified feedback directly on Google right after settlement, boosting your local search ranking.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-medium space-y-2 border-t border-borderline pt-4">
+                        <li>— Post-bill review prompts</li>
+                        <li>— Direct Google Business routing</li>
+                        <li>— Reputation monitoring dashboard</li>
+                    </ul>
+                </article>
+
+                <!-- Feature 6: Built for Scalability (Callout Block) -->
+                <article class="p-8 sm:p-10 border-r border-b border-ink bg-ink text-pure flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-sm font-bold">06</span>
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3">Engineered for Scale</h3>
+                        <p class="text-sm text-pure/80 leading-relaxed mb-6">
+                            Whether you operate a single boutique café or a multi-branch restaurant group, NockTrust scales horizontally without slowing down your floor team.
+                        </p>
+                    </div>
+                    <a href="#book-demo" class="inline-flex items-center text-xs font-semibold uppercase tracking-widest border-b border-pure pb-1 w-fit hover:opacity-75 transition-opacity">
+                        Schedule Consultation →
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT US SECTION -->
+    <section id="about" class="w-full border-b border-ink bg-pure py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <!-- Left Editorial Story -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs font-semibold uppercase tracking-widest mb-3">About Us</p>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-semibold tracking-tight mb-6">
+                        Crafted with Discipline by Noxzor.
+                    </h2>
+                    <p class="text-base text-ink/80 leading-relaxed mb-6">
+                        NockTrust is designed, engineered, and maintained by <strong>Noxzor</strong>— a Technology Research committed to building dependable, high-clarity business infrastructure without unnecessary bloat.
+                    </p>
+                    <p class="text-base text-ink/80 leading-relaxed mb-8">
+                        We built NockTrust after observing how chaotic legacy restaurant software slows down hospitality teams. Our mission is simple: give restaurant owners complete operational command through calm, classic, and fast software.
+                    </p>
+                    <div class="inline-flex items-center space-x-4 border border-ink px-5 py-3 rounded-sm">
+                        <span class="text-xs uppercase tracking-widest font-semibold">Developer</span>
+                        <span class="w-px h-4 bg-ink"></span>
+                        <span class="text-sm font-bold tracking-wider uppercase">Noxzor</span>
+                    </div>
+                </div>
+
+                <!-- Right Founders Roster -->
+                <div class="lg:col-span-6">
+                    <div class="border border-ink p-8 sm:p-10 rounded-sm bg-pure">
+                        <h3 class="text-sm font-semibold uppercase tracking-widest border-b border-ink pb-4 mb-6">
+                            Leadership &amp; Founders
+                        </h3>
+                        <div class="space-y-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-borderline pb-5">
+                                <div>
+                                    <h4 class="text-lg font-bold tracking-tight">Nipan Chakraborty</h4>
+                                    <p class="text-xs uppercase tracking-wider text-ink/70 mt-1">Founder &amp; Lead Architect, Noxzor</p>
+                                </div>
+                                <span class="text-xs font-mono mt-2 sm:mt-0">FOUNDER</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-borderline pb-5">
+                                <div>
+                                    <h4 class="text-lg font-bold tracking-tight">Biplab Das</h4>
+                                    <p class="text-xs uppercase tracking-wider text-ink/70 mt-1">Founder &amp; Head of Operations, Noxzor</p>
+                                </div>
+                                <span class="text-xs font-mono mt-2 sm:mt-0">FOUNDER</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+                                <div>
+                                    <h4 class="text-lg font-bold tracking-tight">Anusur Rudra</h4>
+                                    <p class="text-xs uppercase tracking-wider text-ink/70 mt-1">Co-Founder &amp; Product Director, Noxzor</p>
+                                </div>
+                                <span class="text-xs font-mono mt-2 sm:mt-0">CO FOUNDER</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-ink/60 mt-6 italic">
+                            *All platform architecture and product development are proudly delivered under the Noxzor banner.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CTA / BOOKING SYSTEM (WHATSAPP INTEGRATED) -->
+    <section id="book-demo" class="w-full border-b border-ink bg-pure py-20 lg:py-28">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="border border-ink p-8 sm:p-12 lg:p-16 rounded-sm bg-pure">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <p class="text-xs font-semibold uppercase tracking-widest mb-3">Direct Consultation</p>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-semibold tracking-tight mb-4">
+                        Book a Live Demo of NockTrust.
+                    </h2>
+                    <p class="text-sm sm:text-base text-ink/80">
+                        Complete the brief form below. Your details will be formatted cleanly and opened directly in WhatsApp for immediate confirmation with our team.
+                    </p>
+                </div>
+
+                <!-- Clean JS-Based WhatsApp Form -->
+                <form id="whatsapp-booking-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider mb-2">
+                                Full Name *
+                            </label>
+                            <input 
+                                type="text" 
+                                id="fullName" 
+                                name="fullName" 
+                                required 
+                                placeholder="e.g., Vikram Sen"
+                                class="w-full px-4 py-3 border border-ink bg-pure text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink rounded-sm"
+                            />
+                        </div>
+                        <div>
+                            <label for="restaurantName" class="block text-xs font-semibold uppercase tracking-wider mb-2">
+                                Restaurant Name *
+                            </label>
+                            <input 
+                                type="text" 
+                                id="restaurantName" 
+                                name="restaurantName" 
+                                required 
+                                placeholder="e.g., The Classic Table"
+                                class="w-full px-4 py-3 border border-ink bg-pure text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink rounded-sm"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="phone" class="block text-xs font-semibold uppercase tracking-wider mb-2">
+                                Phone Number *
+                            </label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                required 
+                                placeholder="+91 98765 43210"
+                                class="w-full px-4 py-3 border border-ink bg-pure text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink rounded-sm"
+                            />
+                        </div>
+                        <div>
+                            <label for="branchCount" class="block text-xs font-semibold uppercase tracking-wider mb-2">
+                                Number of Outlets
+                            </label>
+                            <select 
+                                id="branchCount" 
+                                name="branchCount" 
+                                class="w-full px-4 py-3 border border-ink bg-pure text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink rounded-sm"
+                            >
+                                <option value="1 Outlet">1 Outlet (Single Location)</option>
+                                <option value="2–5 Outlets">2–5 Outlets</option>
+                                <option value="6+ Outlets (Enterprise)">6+ Outlets (Enterprise)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-xs font-semibold uppercase tracking-wider mb-2">
+                            Preferred Demo Date / Requirements
+                        </label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            rows="4" 
+                            placeholder="Tell us which features matter most (Digital Menu, KOT, Accounting, CRM, Google Reviews) and when you'd like to talk..."
+                            class="w-full px-4 py-3 border border-ink bg-pure text-ink text-sm focus:outline-none focus:ring-2 focus:ring-ink rounded-sm resize-y"
+                        ></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <button 
+                            type="submit" 
+                            class="w-full py-4 px-8 bg-ink text-pure text-sm font-semibold uppercase tracking-widest border border-ink hover:bg-pure hover:text-ink transition-colors duration-200 rounded-sm flex items-center justify-center space-x-3"
+                        >
+                            <span>Send Request via WhatsApp</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Inline Status Message Box (Zero alert() usage) -->
+                <div id="form-status" class="hidden mt-6 p-4 border border-ink bg-pure text-sm text-center font-medium">
+                    Formatting your inquiry and redirecting to WhatsApp...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full bg-pure py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-3" data-brand-logo="footer">
+                    <span class="inline-flex items-center justify-center w-7 h-7 bg-ink text-pure font-serif text-sm font-semibold rounded-sm">
+                        N
+                    </span>
+                    <span class="text-sm font-bold uppercase tracking-wider">NockTrust</span>
+                </div>
+                <span class="text-xs text-ink/60">| Developed by Noxzor</span>
+            </div>
+            <div class="flex items-center space-x-8 text-xs font-medium uppercase tracking-wider">
+                <a href="#features" class="hover:underline underline-offset-4">Features</a>
+                <a href="#about" class="hover:underline underline-offset-4">About Us</a>
+                <a href="#book-demo" class="hover:underline underline-offset-4">Book Demo</a>
+            </div>
+            <div class="text-xs text-ink/60">
+                &copy; <span id="year"></span> NockTrust by Noxzor. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // 0. Single-Source Brand Logo Configuration
+        // Update BRAND_LOGO_SRC with your local image path (e.g., './logo.svg' or './logo.png')
+        // When provided, it automatically replaces all logo + separate text instances across the site.
+        const BRAND_LOGO_CONFIG = {
+            src: './no.png', // Change this single path to update the logo everywhere
+            alt: 'NockTrust',
+            headerHeightClass: 'h-9 w-auto object-contain',
+            footerHeightClass: 'h-7 w-auto object-contain'
+        };
+
+        (function initBrandLogos() {
+            const logoSlots = document.querySelectorAll('[data-brand-logo]');
+            if (!BRAND_LOGO_CONFIG.src || !logoSlots.length) return;
+
+            logoSlots.forEach(slot => {
+                const placement = slot.getAttribute('data-brand-logo');
+                const img = document.createElement('img');
+                img.src = BRAND_LOGO_CONFIG.src;
+                img.alt = BRAND_LOGO_CONFIG.alt;
+                img.className = placement === 'header'
+                    ? BRAND_LOGO_CONFIG.headerHeightClass
+                    : BRAND_LOGO_CONFIG.footerHeightClass;
+
+                // Automatically replace the separate emblem + text elements when the image loads
+                img.onload = () => {
+                    slot.innerHTML = '';
+                    slot.appendChild(img);
+                };
+            });
+        })();
+
+        // Set current copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 1. Mobile Navigation Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. WhatsApp Form Submission Logic
+        // Update this phone number (with country code, no + or spaces) to your actual business WhatsApp number
+        const WHATSAPP_BUSINESS_NUMBER = "919876543210";
+
+        const bookingForm = document.getElementById('whatsapp-booking-form');
+        const formStatus = document.getElementById('form-status');
+
+        bookingForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            try {
+                const fullName = document.getElementById('fullName').value.trim();
+                const restaurantName = document.getElementById('restaurantName').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const branchCount = document.getElementById('branchCount').value;
+                const message = document.getElementById('message').value.trim();
+
+                // Build cleanly formatted WhatsApp message
+                const formattedMessage = [
+                    "*NockTrust Demo Request*",
+                    "-----------------------",
+                    `*Name:* ${fullName}`,
+                    `*Restaurant:* ${restaurantName}`,
+                    `*Phone:* ${phone}`,
+                    `*Outlets:* ${branchCount}`,
+                    `*Notes:* ${message || "Interested in a general product walkthrough."}`,
+                    "-----------------------",
+                    "_Sent via NockTrust Landing Page_"
+                ].join("\n");
+
+                const encodedMessage = encodeURIComponent(formattedMessage);
+                const whatsappUrl = `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encodedMessage}`;
+
+                // Show inline status feedback
+                formStatus.textContent = "Opening WhatsApp with your formatted booking message...";
+                formStatus.classList.remove('hidden');
+
+                // Redirect to WhatsApp in a new tab/app window
+                setTimeout(() => {
+                    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                    formStatus.textContent = "Inquiry ready! If WhatsApp did not open automatically, please check your pop-up blocker.";
+                }, 400);
+
+            } catch (err) {
+                console.error("Booking submission error:", err);
+                formStatus.textContent = "Unable to format your request. Please check your entries and try again.";
+                formStatus.classList.remove('hidden');
+            }
+        });
+
+        // 3. Subtle 3D Wireframe Motion Graphic (Three.js - Strict Black on White)
+        window.onload = function() {
+            const container = document.getElementById('hero-canvas-container');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xFFFFFF);
+
+            const camera = new THREE.PerspectiveCamera(
+                45,
+                container.clientWidth / container.clientHeight,
+                0.1,
+                1000
+            );
+            camera.position.z = 5.2;
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Minimalist architectural wireframe geometry (strictly black)
+            const group = new THREE.Group();
+
+            // Outer Icosahedron Wireframe
+            const outerGeo = new THREE.IcosahedronGeometry(1.75, 1);
+            const outerEdges = new THREE.EdgesGeometry(outerGeo);
+            const outerMat = new THREE.LineBasicMaterial({ color: 0x000000 });
+            const outerWire = new THREE.LineSegments(outerEdges, outerMat);
+            group.add(outerWire);
+
+            // Inner Octahedron Wireframe
+            const innerGeo = new THREE.OctahedronGeometry(0.9, 0);
+            const innerEdges = new THREE.EdgesGeometry(innerGeo);
+            const innerMat = new THREE.LineBasicMaterial({ color: 0x000000 });
+            const innerWire = new THREE.LineSegments(innerEdges, innerMat);
+            group.add(innerWire);
+
+            scene.add(group);
+
+            // Pointer drag interaction
+            let isDragging = false;
+            let previousMousePosition = { x: 0, y: 0 };
+
+            const onPointerDown = (x, y) => {
+                isDragging = true;
+                previousMousePosition = { x, y };
+            };
+            const onPointerMove = (x, y) => {
+                if (!isDragging) return;
+                const deltaX = x - previousMousePosition.x;
+                const deltaY = y - previousMousePosition.y;
+                group.rotation.y += deltaX * 0.008;
+                group.rotation.x += deltaY * 0.008;
+                previousMousePosition = { x, y };
+            };
+            const onPointerUp = () => {
+                isDragging = false;
+            };
+
+            container.addEventListener('mousedown', e => onPointerDown(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => onPointerMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onPointerUp);
+
+            container.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) {
+                    onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            window.addEventListener('touchmove', e => {
+                if (e.touches.length === 1) {
+                    onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            window.addEventListener('touchend', onPointerUp);
+
+            // Handle Responsive Canvas Resize
+            const handleResize = () => {
+                if (!container) return;
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+            };
+            window.addEventListener('resize', handleResize);
+
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                if (!isDragging) {
+                    outerWire.rotation.y += 0.0025;
+                    outerWire.rotation.x += 0.0012;
+                    innerWire.rotation.y -= 0.005;
+                    innerWire.rotation.z += 0.003;
+                }
+                renderer.render(scene, camera);
+            }
+            animate();
+        };
+    </script>
+</body>
+</html>
