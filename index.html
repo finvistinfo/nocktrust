@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NockTrust</title>
+    <title>NOCKTRUST</title>
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="NockTrust">
     <meta property="og:description" content="Restaurant Management Software with integrated Google Reviews">
@@ -508,6 +508,26 @@
         </div>
     </section>
 
+    <!-- 5. CUSTOMIZABLE QUICK LINKS / ACTION BUTTONS SECTION -->
+    <section id="quick-links" class="w-full border-b border-ink bg-pure py-16 lg:py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <p class="text-xs font-semibold uppercase tracking-widest mb-3">Quick Actions</p>
+                <h2 class="text-2xl sm:text-3xl font-serif font-semibold tracking-tight mb-3">
+                    Explore More Resources
+                </h2>
+                <p class="text-sm text-ink/80">
+                    Connect with our team directly or access helpful documentation and live previews.
+                </p>
+            </div>
+
+            <!-- Responsive Button Grid (Populated via CUSTOM_BUTTONS_CONFIG in script below) -->
+            <div id="custom-buttons-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Fallback static links (automatically replaced by CUSTOM_BUTTONS_CONFIG) -->
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="w-full bg-pure py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
@@ -561,6 +581,56 @@
                     slot.innerHTML = '';
                     slot.appendChild(img);
                 };
+            });
+        })();
+
+        // 0b. Customizable Buttons Configuration
+        // Easily edit labels, destination URLs, link targets, and visual styles here.
+        // style options: 'solid' (black background, white text) | 'outline' (white background, black border)
+        const CUSTOM_BUTTONS_CONFIG = [
+            {
+                label: 'Call Support',
+                href: 'tel:+919233758386',
+                openInNewTab: false,
+                style: 'solid'
+            },
+            {
+                label: 'Email Us',
+                href: 'noxzorx@gmail.com',
+                openInNewTab: false,
+                style: 'outline'
+            },
+            {
+                label: 'NOCKTRUST',
+                href: 'https://fir-5faa5.web.app',
+                openInNewTab: true,
+                style: 'outline'
+            }
+        ];
+
+        (function renderCustomButtons() {
+            const container = document.getElementById('custom-buttons-container');
+            if (!container || !CUSTOM_BUTTONS_CONFIG.length) return;
+
+            container.innerHTML = '';
+
+            CUSTOM_BUTTONS_CONFIG.forEach(btn => {
+                const link = document.createElement('a');
+                link.href = btn.href;
+                link.textContent = btn.label;
+
+                if (btn.openInNewTab) {
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                }
+
+                const baseClasses = 'inline-flex items-center justify-center w-full py-3.5 px-5 text-xs font-semibold uppercase tracking-wider border border-ink transition-colors duration-200 rounded-sm text-center';
+                const variantClasses = btn.style === 'solid'
+                    ? 'bg-ink text-pure hover:bg-pure hover:text-ink'
+                    : 'bg-pure text-ink hover:bg-ink hover:text-pure';
+
+                link.className = `${baseClasses} ${variantClasses}`;
+                container.appendChild(link);
             });
         })();
 
